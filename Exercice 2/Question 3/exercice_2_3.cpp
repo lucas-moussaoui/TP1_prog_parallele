@@ -53,14 +53,16 @@ Matrice::Matrice(int taille){
     }
 }
 
-void calcul_valeur(Matrice A, Matrice B, Matrice& M, int taille, int colonne, int ligne){
-    int compteur = 0;
+void calcul_valeur(Matrice A, Matrice B, Matrice& M, int taille, int ligne){
     int** data_a = A.get_data();
     int** data_b = B.get_data();
-    for(int h = 0; h<taille; h++){
-        compteur += data_a[ligne][h] * data_b[h][colonne];
+    for (int j = 0; j<taille; j++) {
+        int compteur = 0;
+        for(int h = 0; h<taille; h++){
+            compteur += data_a[ligne][h] * data_b[h][j];
+        }
+        M.set_data(compteur, ligne, j);
     }
-    M.set_data(compteur, ligne, colonne);
 }
 
 Matrice Matrice::mult(Matrice B){
@@ -68,13 +70,10 @@ Matrice Matrice::mult(Matrice B){
     if(taille != B.taille){
         cout << "La multiplicaiton est impossible car les tailles sont différentes" << endl;
     }
-    int nbThread = taille * taille;
     vector<thread> lesThreads;
 
     for(int i = 0; i<taille; i++){
-        for(int j = 0; j<taille; j++){
-            lesThreads.push_back(thread(calcul_valeur, *this, B, ref(M), taille, j, i));
-        }
+        lesThreads.push_back(thread(calcul_valeur, *this, B, ref(M), taille, i));
     }
 
     for(int i = 0; i<lesThreads.size(); i++){

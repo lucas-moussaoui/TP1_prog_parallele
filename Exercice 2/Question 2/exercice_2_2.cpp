@@ -68,7 +68,6 @@ Matrice Matrice::mult(Matrice B){
     if(taille != B.taille){
         cout << "La multiplicaiton est impossible car les tailles sont différentes" << endl;
     }
-    int nbThread = taille * taille;
     vector<thread> lesThreads;
 
     for(int i = 0; i<taille; i++){
